@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import './App.css'
 
@@ -33,12 +32,12 @@ function App() {
 
       {/* Navigatie */}
       <header className="header">
-        <nav className="navbar">
-          <h2>Florist</h2>
+        <nav className="navbar" aria-label="Main navigation">
+          <a href="#home" className="logo">Florist</a>
 
-          <ul className={menuOpen ? 'show-menu' : ''}>
+          <ul id="main-menu" className={menuOpen ? 'show-menu' : ''}>
             <li><a href="#home" onClick={() => setMenuOpen(false)}>Home</a></li>
-           <li><a href="#categories" onClick={() => setMenuOpen(false)}>Roses</a></li>
+            <li><a href="#categories" onClick={() => setMenuOpen(false)}>Roses</a></li>
             <li><a href="#categories" onClick={() => setMenuOpen(false)}>Bouquets</a></li>
             <li><a href="#categories" onClick={() => setMenuOpen(false)}>Plants</a></li>
             <li><a href="#shop" onClick={() => setMenuOpen(false)}>Gifts</a></li>
@@ -49,8 +48,11 @@ function App() {
             className="menu-button"
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="main-menu"
           >
-            ☰
+            <span aria-hidden="true">☰</span>
           </button>
         </nav>
       </header>
@@ -75,23 +77,23 @@ function App() {
           <div className="hero-image">
             <img
               src="/images/hero.jpg"
-              alt="Mensen met een bloemenboeket"
+              alt="A smiling couple with a bouquet of fresh flowers"
             />
           </div>
         </section>
 
         {/* Categorieën ophalen met Fetch */}
-        <section className="categories" id="categories">
+        <section className="categories" id="categories" aria-label="Flower categories">
 
           {loading && <p>Categories worden geladen...</p>}
 
-          {error && <p className="error">{error}</p>}
+          {error && <p className="error" role="alert">{error}</p>}
 
           {!loading && !error && categories.map((category) => (
-            <div className="category-card" key={category.id}>
+            <article className="category-card" key={category.id}>
               <h3>{category.title}</h3>
               <p>{category.description}</p>
-            </div>
+            </article>
           ))}
 
         </section>
@@ -101,21 +103,24 @@ function App() {
           <div className="shop-image">
             <img
               src="/images/shop.jpg"
-              alt="Onze bloemenwinkel"
+              alt="A colourful flower arrangement with sunflowers"
+              loading="lazy"
             />
           </div>
 
           <div className="shop-content">
             <h2>Visit Our Shop</h2>
 
-            <p>123 Flower Street</p>
-            <p>Garden District</p>
-            <p>Bloomtown, BT 45678</p>
-
-            <br />
+            <address>
+              <p>123 Flower Street</p>
+              <p>Garden District</p>
+              <p>Bloomtown, BT 45678</p>
+            </address>
 
             <p>Open Monday to Saturday</p>
-            <p>9:00 AM – 6:00 PM</p>
+            <p>
+              <time dateTime="09:00">9:00 AM</time> – <time dateTime="18:00">6:00 PM</time>
+            </p>
           </div>
         </section>
 
